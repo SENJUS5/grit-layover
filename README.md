@@ -41,6 +41,15 @@ Paste and run each file, **in this order**:
 6. `supabase/seed.sql`
 7. `supabase/tests/checks.sql`: every row should say `PASS`
 
+**`checks.sql` and the demo path below both expect a freshly seeded
+database.** Several checks assert the exact states and Miles the seed
+creates, and the demo path names specific students. Using the app changes
+that data — recording a result, booking, approving a project or deciding a
+case all move a student on — so checks that passed on a fresh seed can fail
+later, and the demo path can describe someone who has already moved. The
+data is not broken; it has simply moved on. Reset and re-seed (below) for a
+clean run.
+
 Or with psql:
 
 ```sh
@@ -142,8 +151,13 @@ More to try: **Priya Sharma** can book, reschedule and cancel. **Arjun Reddy**
 shows "3 of 4 skills cleared — clear UI Engineering L2 to book". **Rohan Das**
 (Robotics) waits for project approval: approve it as an interviewer under
 **Projects**. **Aditya Kulkarni** sees the private "Under review" notice.
-Ranks in the demo depend on what you did before; reset and re-seed the
-database for a clean start.
+Ranks in the demo depend on what you did before, and so does everything
+else here: these students are a snapshot of a freshly seeded database, and
+anyone using the app moves them on. Reset and re-seed for a clean start.
+Time alone moves them too — a booking for "tomorrow" becomes an interview
+waiting for a result, and a retake cooldown expires. `supabase/demo/refresh_demo.sql`
+restores bookable slots and the deadline, but it does not put students back
+into their seeded states; only a re-seed does that.
 
 ### Deploy on Vercel
 
