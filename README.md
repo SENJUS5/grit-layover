@@ -20,6 +20,7 @@ derives instead of storing. See [docs/data-model.md](docs/data-model.md).
 | `supabase/migrations/005_app_reads.sql` | Read-only views and functions for the app's screens (passbook, trip checklist, "what changed", ...) |
 | `supabase/seed.sql` | GRIT reference data + one demo student per journey state |
 | `supabase/tests/checks.sql` | Rule checks; prints a PASS/FAIL table and rolls everything back |
+| `supabase/demo/refresh_demo.sql` | Keeps the demo working as time passes: moves the demo deadline to 31 Dec 2027 and adds 30 days of slots |
 | `supabase/reset.sql` | Drops all GRIT objects (destroys data) |
 | `docs/generate-data-model.sql` | Regenerates `docs/data-model.md` from the SQL comments |
 | `app/` | The app's routes (one thin page per screen) |
@@ -54,6 +55,12 @@ it. As days pass, the demo ages: Sneha's "tomorrow" booking turns into
 If the badge deadline (31 Dec 2026) has already passed when you seed, the
 seed moves it 30 days ahead. Otherwise every student without a badge would
 show "Not eligible".
+
+To refresh an existing demo instead of re-seeding, run
+`supabase/demo/refresh_demo.sql`: it moves the demo's badge deadline to
+31 Dec 2027 so the demo keeps working (GRIT's real deadline is 31 Dec 2026)
+and publishes 30 days of fresh interview slots. It is safe to run again and
+deletes nothing.
 
 ## Reset
 
@@ -117,7 +124,9 @@ Vercel). Never use the `service_role` / secret key; the app does not need it.
    add feedback, and press **Save result**.
 3. Switch to **Rahul Verma**. The Dashboard's "What changed" card shows Miles
    100 → 250 (+150), Pre-Qualiflyer → Qualiflyer with the new rank, and
-   "One badge by 31 Dec 2026" going from not ticked to ticked. The Novice card
+   "One badge by 31 Dec 2027" going from not ticked to ticked (the date is the
+   badge deadline in the database, so it reads 31 Dec 2026 before you run
+   `refresh_demo.sql`). The Novice card
    says Passed and the trip checklist ticks the badge condition. **Miles** has a
    +150 row, **Leaderboard** shows Rahul in Qualiflyers (highlighted, with his
    old place), and **Messages** has "Here's your result".

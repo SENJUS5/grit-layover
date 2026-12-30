@@ -21,7 +21,7 @@ Single-row table of program-wide rules, so policy changes are data changes (audi
 | Column | Type | Not null | Notes |
 |---|---|---|---|
 | `id` | integer | yes |  |
-| `badge_deadline` | date | yes | Last date (IST) to earn a first badge and qualify. Used for at-risk reporting only; it does not block bookings. |
+| `badge_deadline` | date | yes | Last date (IST) to earn a first badge and qualify. Once it has passed, a student with no badge from an interview held on or before it is Not eligible and book_slot refuses them (see student_ineligibility_reason); admin_at_risk reports who is still at risk before then. |
 | `retake_gap_days` | integer | yes | Default cooldown after fail / retake_later / no_show before the student can book again. |
 | `slot_minutes` | integer | yes | Length of every interview slot created through create_slot(). |
 | `min_booking_notice_hours` | integer | yes | A slot must start at least this many hours after the moment of booking. |

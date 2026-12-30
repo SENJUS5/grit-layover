@@ -46,7 +46,7 @@ create table program_settings (
   updated_at                timestamptz not null default now()
 );
 comment on table program_settings is 'Single-row table of program-wide rules, so policy changes are data changes (audited), not code changes.';
-comment on column program_settings.badge_deadline is 'Last date (IST) to earn a first badge and qualify. Used for at-risk reporting only; it does not block bookings.';
+comment on column program_settings.badge_deadline is 'Last date (IST) to earn a first badge and qualify. Once it has passed, a student with no badge from an interview held on or before it is Not eligible and book_slot refuses them (see student_ineligibility_reason); admin_at_risk reports who is still at risk before then.';
 comment on column program_settings.retake_gap_days is 'Default cooldown after fail / retake_later / no_show before the student can book again.';
 comment on column program_settings.slot_minutes is 'Length of every interview slot created through create_slot().';
 comment on column program_settings.min_booking_notice_hours is 'A slot must start at least this many hours after the moment of booking.';
